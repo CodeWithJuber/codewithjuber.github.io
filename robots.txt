@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://codewithjuber.github.io/sitemap.xml
+Sitemap: https://jubershaikh.com/forgekit/sitemap.xml
