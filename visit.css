@@ -45,7 +45,7 @@ body:not(.desktop) :is(.visitor-panel,.visitor-change,.tour-tip) { display:none;
 .visibility-view,.lab.show-visibility > :not(.visibility-view) { display:none; }
 .show-visibility .visibility-view { display:block; }
 .visibility-toggle,.visibility-view a { display:inline-flex; align-items:center; color:var(--accent); min-height:44px; font-size:.92rem; font-weight:600; }
-.visibility-view h2 { margin:.3rem 0 .6rem; }
+.visibility-view :is(h1,h2) { margin:.3rem 0 .6rem; }
 .visibility-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1.4rem; margin-top:1rem; align-items:center; }
 .visibility-plot { background:#101932; border-radius:1rem; color:#afbfde; overflow:hidden; }
 .visibility-plot svg { display:block; width:100%; height:auto; aspect-ratio:1; cursor:crosshair; }
@@ -86,5 +86,5 @@ body:not(.desktop) :is(.visitor-panel,.visitor-change,.tour-tip) { display:none;
   .term-form { display:grid; grid-template-columns:minmax(0,1fr) auto; }
   .term-form label { grid-column:1/-1; }
   .term-form input { font-size:1rem; min-width:0; }
-  .term-head h2 { font-size:1.55rem; }
+  .term-head :is(h1,h2) { font-size:1.55rem; }
 }

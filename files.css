@@ -7,7 +7,7 @@
   align-items: end;
   gap: 1rem;
 }
-.files-head h2 {
+.files-head :is(h1,h2) {
   margin: 0.12rem 0 0;
 }
 .files-eyebrow {
@@ -205,15 +205,15 @@
 .files-trash-row button, .files-content > button { min-height:44px; padding:.4rem .6rem; color:var(--accent); }
 .files-note select { max-width:100%; min-height:44px; }
 .desktop .file-dialog { width:min(92vw,25rem); padding:1.4rem; background:var(--paper); color:var(--ink); border-radius:var(--tool-radius,1rem); }
-.file-dialog h2 { font-size:1.15rem; margin-bottom:1rem; }
+.file-dialog :is(h1,h2) { font-size:1.15rem; margin-bottom:1rem; }
 .file-dialog label { display:grid; gap:.4rem; font-size:.9rem; }
 .file-dialog input { width:100%; min-height:44px; padding:.5rem; border:1px solid var(--line); border-radius:.5rem; background:var(--button); color:var(--ink); }
 .file-dialog form > div { display:flex; justify-content:flex-end; gap:.5rem; margin-top:1rem; }
 .file-dialog button { min-height:44px; padding:.5rem .9rem; }
-.files-crumbs,.files-folder strong,.folder-note,.file-dialog h2 { overflow-wrap:anywhere; }
+.files-crumbs,.files-folder strong,.folder-note,.file-dialog :is(h1,h2) { overflow-wrap:anywhere; }
 .files-crumbs { flex-wrap:wrap; }
 .files-personal-toolbar .files-bin { margin-left:auto; font-size:.88rem; }
 .files-folders + .files-folders { margin-top:1rem; }
 .files-note-form select { max-width:100%; min-width:0; min-height:44px; margin-bottom:.3rem; }
 .folder-note { padding:.8rem 0; margin-bottom:.6rem; border-bottom:1px solid var(--line); white-space:pre-line; }
-.desktop .file-dialog h2 { font-size:1.2rem; }
+.desktop .file-dialog :is(h1,h2) { font-size:1.2rem; }

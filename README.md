@@ -14,7 +14,10 @@ jekyll build --safe
 python3 -m http.server 8766 --bind 127.0.0.1 --directory _site
 ```
 
-After changing `routes.js`, regenerate and keep the `_views` files and sitemap.
+After changing the app scripts, styles or page catalog, regenerate and keep
+`_data/bundles.json`, the `_views` files and sitemap. The script reads the
+asset tags in `index.html`. Pages uses fingerprinted CSS and JavaScript for
+the desktop and loads the project and research tools on first use.
 The window layout supplies page-specific sharing metadata before JavaScript runs.
 Personal views are marked noindex. Notes and folder names never enter generated
 pages. The Calendar build timestamp comes from Jekyll's `site.time`.
@@ -29,6 +32,10 @@ pages. The Calendar build timestamp comes from Jekyll's `site.time`.
 - Share a selected point from Math Lab with the link button. In this example
   A(n) counts visible lattice points and ΔA is its change from the previous grid.
   The Mizan letter mapping is an approximate transliteration exercise.
+- Open the shield to inspect evidence, implementation files and decisions.
+  Try `verify forgekit` in Terminal. The Mizan Research Atlas links three
+  example forms to the Quranic Arabic Corpus. Math Lab can turn text into
+  a print with a reproducible seed. Only the artwork is saved on request.
 - ForgeKit links each number to its public source. A failed request can show
   a dated value from the same query for up to 24 hours. A new UTC day changes
   the PR query. Calendar groups the latest 100 public GitHub events over 28
@@ -66,6 +73,20 @@ immediately. Only JuberOS changes, and the browser keeps each device’s choices
   even if the extra JuberOS reduction is off.
 - Privacy & data can stop automatic repository requests. The Refresh button in
   Projects still works. Restoring default settings keeps personal data.
+  The Privacy inspector tracks active project requests and estimated storage,
+  exports notes and drawings as JSON and offers confirmed local deletion.
+  The backup can contain private notes, including items in Trash.
+
+## Hosting
+
+`node _tools/response-headers.cjs` prints one Cloudflare response header rule
+for the portfolio's HTML routes. It does not publish a rule. Append it to the
+zone's existing `http_response_headers_transform` phase, preserving other
+rules. Test the homepage, a direct project URL and the existing HTTPS redirect.
+The initial HSTS policy covers only the apex host for one day. The deployment
+must continue serving HTTPS throughout this period. Confirm the response with
+`curl -Is https://jubershaikh.com/work/forgekit/`. The frame restriction only
+takes effect as a response header.
 
 ## Browser checks
 

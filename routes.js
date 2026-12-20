@@ -4,11 +4,13 @@ const publicWindows = {
   work: ["Projects", "Explore interactive demonstrations of Juber Shaikh’s developer tools and research projects."],
   "work/forgekit": ["ForgeKit", "Trace a code change through dependencies, then check public pull requests, GitHub Actions and npm activity."],
   "work/mizan": ["Mizan", "Explore a permissions simulator and experiment with Arabic and Urdu letter transliteration."],
+  "work/mizan/atlas": ["Research Atlas", "Trace the Arabic root ر ح م through three related forms, with transliterations and links to the Quranic Arabic Corpus."],
   "work/mizan-mind": ["Mizan Mind", "Compare approaches to questions about software and data using an interactive reasoning example."],
   "work/burhankit": ["BurhanKit", "Build a research plan and see how evidence and verification fit together."],
   "work/repos": ["GitHub projects", "Filter CodeWithJuber repositories by language, stars and latest public activity."],
   lab: ["Math Lab", "Explore patterns with adjustable curves, orbital paths, seeds and a visible lattice point experiment."],
   "lab/visibility": ["Visible lattice points", "Move a slider, inspect sight lines and see how many grid points are hidden behind nearer points."],
+  "lab/souvenir": ["Mathematical keepsake", "Turn a phrase into a geometric print in your browser. Save the formula and seed as an SVG or PNG without uploading your text."],
   arcade: ["Arcade", "Play nine browser games for problem solving, attention and teamwork. Scores stay in this browser."],
   "arcade/teams": ["Team Relay", "Pass one device between two teams in a short collaborative challenge."],
   "arcade/pulse": ["Pulse Runner", "Time jumps across rooftops and try to beat your best run."],
@@ -51,6 +53,10 @@ else {
   }
   const known = name => Object.hasOwn(publicWindows, name);
   const path = name => name === "top" ? "" : name + "/";
+  function copyWord(url, key) {
+    const word = new URLSearchParams(location.search).get("word");
+    if (key === "work/mizan/atlas" && ["rahma","rahman","rahim"].includes(word)) url.searchParams.set("word", word);
+  }
   const publicName = name => known(name) ? name : known(name.split("/")[0]) ? name.split("/")[0] : "top";
   window.appHash = () => {
     if (location.hash) return location.hash;
@@ -62,6 +68,7 @@ else {
     const url = web ? new URL(path(key), root) : new URL(location.href);
     if (!web) url.hash = key;
     if (curve) url.hash = curve;
+    copyWord(url, key);
     return url;
   };
   window.updateWindowMeta = name => {
@@ -76,6 +83,7 @@ else {
     document.querySelector('link[rel="canonical"]').href = canonical;
     if (!web) return;
     const url = new URL(path(key), root);
+    copyWord(url, key);
     if (!known(name)) url.hash = name;
     if (key === "lab/visibility") {
       const grid = new URLSearchParams(location.search).get("grid");

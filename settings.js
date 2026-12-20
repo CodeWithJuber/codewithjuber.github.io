@@ -15,6 +15,7 @@ window.setupSettings = function ({
   const status = find(".pref-status");
   const startup = find("#startup");
   const reset = find(".pref-reset");
+  window.setupPrivacyInspector(prefs);
 
   function updateClock() {
     const now = new Date();

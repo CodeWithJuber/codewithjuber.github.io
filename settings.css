@@ -222,3 +222,12 @@ body.desktop.night dialog.prefs { --card:#282830; --settings-bg:#16161c; }
   .pref-sections { padding-block:0 1rem; }
   .prefs .prefs-actions { padding-block:.3rem; }
 }
+.privacy-inspector { margin-top:1.2rem; padding:1rem; border:1px solid var(--line); border-radius:.9rem; background:var(--tint); }
+.privacy-inspector h4 { margin:0 0 .5rem; font-size:1rem; }
+.privacy-inspector p { margin:.5rem 0; font-size:.84rem; line-height:1.5; }
+.privacy-network { font-weight:650; color:var(--accent); }
+.privacy-actions { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.8rem; }
+.privacy-confirm { max-width:min(30rem,90vw); padding:1.4rem; border:1px solid var(--line); border-radius:1rem; background:var(--paper); color:var(--ink); }
+.privacy-confirm::backdrop { background:#0008; }
+.privacy-confirm p { margin:1rem 0; }
+.privacy-confirm form > div { display:flex; justify-content:flex-end; gap:.5rem; }

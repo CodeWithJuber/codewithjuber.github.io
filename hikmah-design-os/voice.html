@@ -1,4 +1,6 @@
 ---
 permalink: /hikmah-design-os/voice/
 ---
-{% include_relative index.html %}
+{% capture shell %}{% include_relative index.html %}{% endcapture %}
+{% assign canonical = 'https://jubershaikh.com' | append: page.url | append: '" />' %}
+{{ shell | replace: 'https://jubershaikh.com/hikmah-design-os/" />', canonical }}

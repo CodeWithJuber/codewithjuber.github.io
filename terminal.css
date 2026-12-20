@@ -1,6 +1,6 @@
 .desktop .content > .terminal.active { padding:clamp(1rem,3vw,2.5rem); }
 .term-head { display:flex; justify-content:space-between; align-items:start; gap:1rem; margin-bottom:1.25rem; }
-.term-head h2 { margin:.3rem 0; font-size:clamp(1.6rem,4vw,2.5rem); }
+.term-head :is(h1,h2) { margin:.3rem 0; font-size:clamp(1.6rem,4vw,2.5rem); }
 .term-head p { color:var(--muted); }
 .term-kicker,.term-indicator { font:700 .7rem/1.4 ui-monospace,monospace; letter-spacing:.08em; color:var(--accent); }
 .term-indicator { white-space:nowrap; }

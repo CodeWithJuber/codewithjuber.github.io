@@ -1,0 +1,31 @@
+.souvenir-link { display:inline-flex; min-height:44px; align-items:center; color:var(--accent); font-weight:700; margin:.3rem 0 1rem; }
+.souvenir-view[hidden] { display:none; }
+.show-souvenir > :not(.souvenir-view) { display:none !important; }
+.souvenir-back { display:inline-block; color:var(--accent); font-weight:700; margin-bottom:.6rem; }
+.souvenir-head { max-width:38rem; margin-bottom:1rem; }
+.souvenir-view .souvenir-head :is(h1,h2) { font-size:clamp(1.5rem,3.1vw,2rem); letter-spacing:-.04em; line-height:1.08; margin:.2rem 0 .4rem; }
+.souvenir-head > p:last-child,.souvenir-controls p { color:var(--muted); line-height:1.5; }
+.souvenir-layout { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); gap:1.5rem; align-items:center; }
+.souvenir-art { border-radius:1.2rem; overflow:hidden; background:#10152a; box-shadow:0 12px 32px #10152a29; }
+.souvenir-art svg { display:block; stroke:none; width:100%; height:auto; }
+.souvenir-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; }
+.souvenir-controls label { font-weight:700; }
+.souvenir-controls input { width:100%; min-height:48px; padding:.7rem; border:1px solid var(--line); border-radius:var(--tool-radius); background:var(--paper); color:var(--ink); font:inherit; }
+.souvenir-controls p { font-size:.85rem; margin:0; }
+.souvenir-meta { display:grid; border-block:1px solid var(--line); gap:.5rem; padding:.55rem 0; }
+.souvenir-meta span { display:flex; gap:.5rem; align-items:baseline; color:var(--muted); font:700 .68rem ui-monospace,monospace; letter-spacing:.08em; }
+.souvenir-meta b { color:var(--ink); font:600 .85rem ui-monospace,monospace; letter-spacing:0; overflow-wrap:anywhere; }
+.souvenir-controls button { min-height:44px; text-align:center; padding:.45rem; min-width:0; justify-content:center; }
+@media(min-width:641px) { .desktop:not(.full-page,.handheld) .souvenir-art { width:min(100%,42svh); margin-inline:auto; } }
+.lab-experiments { display:flex; flex-wrap:wrap; gap:0 1.15rem; margin-bottom:.5rem; }
+.lab-experiments a { font-size:.9rem; font-weight:620; margin:0; }
+.lab-experiments a:hover { text-decoration:underline; }
+.souvenir-controls > :not(.souvenir-svg,.souvenir-png) { grid-column:1/-1; }
+.souvenir-status:empty { display:none; }
+.desktop .content > .lab.show-souvenir { padding-block:1rem; }
+@media(max-width:640px) {
+  .souvenir-layout { gap:.8rem; grid-template-columns:1fr; }
+  .souvenir-art { width:100%; max-width:min(74vw,36svh); margin:auto; }
+  .souvenir-head p { font-size:.91rem; }
+  .lab-experiments { justify-content:space-between; gap:.1rem; }
+}

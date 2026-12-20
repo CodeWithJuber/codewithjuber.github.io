@@ -32,15 +32,15 @@ body.desktop.night {
 body.desktop.night:is([data-os="mac"],[data-os="ios"]) {
   --sheet:#1c1c21fa; --accent:#80beff; --toolbar:linear-gradient(#38383c,#303034);
 }
-.desktop[data-os] :is(.shortcuts,.titlebar,.menubar,.prefs,.prefs-head h2,.button,.game-key,.search-button kbd),
+.desktop[data-os] :is(.shortcuts,.titlebar,.menubar,.prefs,.prefs-head :is(h1,h2),.button,.game-key,.search-button kbd),
 body.desktop.handheld[data-os] { font-family:var(--ui); }
 .desktop h1, .desktop h2 { line-height:1.1; letter-spacing:-.045em; font-weight:720; }
-.desktop h1 { font-size:clamp(2rem,4.85vw,3.87rem); margin:.05em 0 .19em; letter-spacing:-.05em; }
-.desktop h2 { font-size:clamp(1.65rem,3vw,2.12rem); }
+.desktop .hero h1 { font-size:clamp(2rem,4.85vw,3.87rem); margin:.05em 0 .19em; letter-spacing:-.05em; }
+.desktop :is(h1,h2) { font-size:clamp(1.65rem,3vw,2.12rem); }
 .desktop:not(.handheld) .hello { color:var(--muted); font-weight:500; font-size:1.16rem; }
 .desktop:not(.handheld) .role { font-weight:610; font-size:clamp(1.04rem,1.65vw,1.31rem); }
 .desktop:not(.handheld) .intro { font-size:1.01rem; line-height:1.55; }
-.desktop .prefs-head h2 { font-size:1.13rem; letter-spacing:-.024em; }
+.desktop .prefs-head :is(h1,h2) { font-size:1.13rem; letter-spacing:-.024em; }
 .desktop:not(.handheld) .button { font-size:.94rem; font-weight:570; }
 .desktop .button.primary, .desktop .game-key:is(.start,.play,.bug-next,.circuit-next,.relay-start), .desktop .lab-presets button[aria-pressed="true"] {
   background:var(--control); color:#fff; border-color:transparent;
@@ -138,7 +138,7 @@ body[data-os] .files .files-folder-icon { --icon-y:50%; }
 /* Shared profile and game controls */
 .desktop .arcade-hub { display:block; }
 .desktop .arcade-hub .arcade-heading { display:flex; align-items:center; gap:.7rem; margin:0 0 .7rem; }
-.desktop .arcade-heading h2 { margin-right:auto; }
+.desktop .arcade-heading :is(h1,h2) { margin-right:auto; }
 .desktop .arcade-heading .stars { padding-inline:.3rem; font-size:.87rem; margin:0; }
 .player-button, .restart-game { display:inline-flex; align-items:center; justify-content:center; color:var(--accent); gap:.34rem; }
 .player-button { min-width:0; max-width:32%; min-height:44px; font-size:.94rem; font-weight:600; }
@@ -165,7 +165,7 @@ body[data-os] .files .files-folder-icon { --icon-y:50%; }
 .desktop[data-os="windows"] .game-tabs [aria-pressed="true"] { background:var(--tint); color:var(--ink); box-shadow:inset 0 -3px var(--accent); }
 .desktop[data-os="android"] .game-tabs [aria-pressed="true"] { background:var(--accent); color:var(--paper); }
 .desktop[data-os="android"] .game-tabs { border-bottom:1px solid var(--line); padding-bottom:.48rem; }
-.desktop .game-room .game-hud h2 { font-size:1.5rem; }
+.desktop .game-room .game-hud :is(h1,h2) { font-size:1.5rem; }
 .desktop .game-stage :is(.relay,.signal-switch,.reply-lab,.bug-hunt) h3 { font:650 clamp(1.15rem, 2vw, 1.35rem)/1.26 var(--ui); letter-spacing:-.023em; }
 .desktop .game-stage .relay :is(.relay-score b,.relay-banner strong) { font:650 1.18rem/1.3 var(--ui); }
 .desktop .game-stage .relay input { min-height:46px; font-size:1rem; font-weight:400; }
@@ -186,7 +186,7 @@ body[data-os] .files .files-folder-icon { --icon-y:50%; }
 }
 @media(max-width:640px) {
   .desktop .arcade-hub .arcade-heading { gap:.5rem; margin-bottom:.52rem; }
-  .desktop .arcade-heading h2 { font-size:1.44rem; }
+  .desktop .arcade-heading :is(h1,h2) { font-size:1.44rem; }
   .desktop .player-button { font-size:.85rem; gap:.24rem; }
   .desktop .arcade-heading .surprise { width:44px; font-size:0; gap:0; border:none; background:var(--tint); padding:0; color:var(--accent); }
   .desktop .surprise svg { display:block; width:1.18rem; height:1.18rem; }
@@ -203,7 +203,7 @@ body[data-os] .files .files-folder-icon { --icon-y:50%; }
 }
 @media(max-width:365px) {
   .desktop .arcade-hub .arcade-heading { gap:.32rem; }
-  .desktop .arcade-heading h2 { font-size:1.26rem; }
+  .desktop .arcade-heading :is(h1,h2) { font-size:1.26rem; }
   .desktop .arcade-heading .player-button { font-size:.76rem; }
   .desktop .player-button svg { width:1.15rem; }
   .desktop .arcade-hub .game-tabs button { font-size:.73rem; padding-inline:.1rem; }
@@ -226,10 +226,14 @@ body[data-os] .files .files-folder-icon { --icon-y:50%; }
 
 /* The system wallpaper follows the selected device. Saved wallpapers always take precedence. */
 .desktop { --system-wall:url("./assets/images/spectrum.webp"); }
+  @supports (background-image:image-set(url("a.avif") type("image/avif"))) { .desktop { --system-wall:image-set(url("./assets/images/spectrum.avif") type("image/avif"), url("./assets/images/spectrum.webp") type("image/webp")); } }
 .desktop:is([data-os="windows"],[data-os="android"]) { --system-wall:url("./assets/images/tide.webp"); }
+  @supports (background-image:image-set(url("a.avif") type("image/avif"))) { .desktop:is([data-os="windows"],[data-os="android"]) { --system-wall:image-set(url("./assets/images/tide.avif") type("image/avif"), url("./assets/images/tide.webp") type("image/webp")); } }
 @media(max-aspect-ratio:4/5) {
   .desktop { --system-wall:url("./assets/images/spectrum-mobile.webp"); }
+  @supports (background-image:image-set(url("a.avif") type("image/avif"))) { .desktop { --system-wall:image-set(url("./assets/images/spectrum-mobile.avif") type("image/avif"), url("./assets/images/spectrum-mobile.webp") type("image/webp")); } }
   .desktop:is([data-os="windows"],[data-os="android"]) { --system-wall:url("./assets/images/tide-mobile.webp"); }
+  @supports (background-image:image-set(url("a.avif") type("image/avif"))) { .desktop:is([data-os="windows"],[data-os="android"]) { --system-wall:image-set(url("./assets/images/tide-mobile.avif") type("image/avif"), url("./assets/images/tide-mobile.webp") type("image/webp")); } }
 }
 .desktop[data-paper="system"] .wallpaper { background-image:var(--system-wall); background-position:center; }
 .desktop[data-paper="system"].night .wallpaper { background-blend-mode:normal; filter:brightness(.6) saturate(1.1); }
@@ -451,3 +455,38 @@ body[data-os] .files .files-folder-icon { --icon-y:50%; }
 }
 .desktop .backgrounds [value="observatory"] + span::before { background-color:#503966; }
 .desktop .backgrounds [value="dubai"] + span::before { background-color:#ba738f; }
+
+/* Keep desktop traffic lights small inside larger click targets. */
+.desktop[data-os] .controls button { min-width:26px; min-height:32px; }
+.desktop .inspect-button { display:inline-flex; align-items:center; justify-content:center; gap:.36rem; min-width:44px; min-height:40px; font-weight:600; }
+.window-tools .inspect-button, body:not(.desktop) .inspect-button { display:none; }
+.desktop .inspect-button svg { width:1.18rem; height:1.18rem; }
+.desktop:not(.full-page,.handheld) .window-tools .inspect-button { display:none; }
+.desktop .window-tools .inspect-button { display:inline-flex; color:var(--accent); border-radius:var(--tool-radius); }
+.desktop .menubar .inspect-button { padding:0 .5rem; }
+.handheld .menubar .inspect-button span { display:none; }
+.desktop[data-paper="custom"] .wallpaper::before { background:rgb(7 13 33 / max(38%, var(--wall-dim,0%))); }
+.desktop[data-paper="custom"] :is(.desk-icons,.phone-grid) :is(a,button) { text-shadow:0 1px 2px #000,0 1px 8px #000; }
+.desktop .files-head :is(h1,h2) { overflow-wrap:anywhere; }
+.handheld.desktop .game-room .game-hud { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.15rem .5rem; }
+.handheld.desktop .game-room .game-hud h1 { grid-area:1/1; font-size:1.12rem; line-height:1.15; width:auto; }
+.handheld.desktop .game-room .game-hud .how-to { grid-area:1/2; }
+.handheld.desktop .game-room .game-stats { grid-area:2/1/3/3; justify-content:flex-start; width:100%; margin:0; }
+.contact-linkedin { margin-top:1rem; }
+.guide-shortcuts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+.guide-shortcuts button { border:1px solid var(--line); border-radius:var(--tool-radius); min-height:44px; color:var(--accent); font-size:.86rem; font-weight:600; }
+.route-intro { padding:clamp(1rem,5vw,4rem); line-height:1.6; }
+.route-intro h1 { margin:.4em 0; }
+.route-intro a { color:var(--accent); }
+@media(max-width:960px) { .menubar .inspect-button span { display:none; } }
+@media(max-width:760px) { .desktop .menubar .social { display:none; } }
+@media(pointer:coarse) {
+  .desktop[data-os] .controls button { min-width:44px; min-height:44px; }
+  .desktop .inspect-button { min-height:44px; }
+}
+@media(max-width:375px) {
+  .handheld.desktop .menubar { gap:0; padding-inline:.4rem; }
+  .handheld.desktop .menubar .brand .brand-name { display:none; }
+  .handheld.desktop .window-tools button { min-width:40px; padding-inline:.1rem; }
+  .handheld.desktop .window-title { font-size:.77rem; }
+}

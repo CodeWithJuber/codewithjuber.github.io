@@ -161,7 +161,9 @@ if (process.env.JUBEROS_URL) {
       const url = "https://jubershaikh.com/" + path;
       const response = await fetch(base + path);
       assert.equal(response.status, 200, path);
-      const head = (await response.text()).split("</head>")[0].replace(/\s+/g, " ").replaceAll("&amp;", "&");
+      const html = await response.text();
+      assert.equal(html.match(/<h1\b/g)?.length, 1, path);
+      const head = html.split("</head>")[0].replace(/\s+/g, " ").replaceAll("&amp;", "&");
       const title = key === "top" ? label : label + " | Juber Shaikh";
       titles.add(title);
       for (const tag of [
@@ -176,6 +178,37 @@ if (process.env.JUBEROS_URL) {
     }
     assert.equal(titles.size, Object.keys(windows).length);
   });
+
+  check("A failed tool request can be retried and Terminal opens the ForgeKit evidence", async page => {
+    await page.addInitScript(() => localStorage.setItem("juberos-auto-refresh","false"));
+    await page.goto(base);
+    const src = await page.getAttribute('meta[name="juberos-tools"]', "content");
+    await page.route(new URL(src, base).href, route => route.abort(), {times:1});
+    const terminal = page.locator('.shortcuts a[href="#terminal"]');
+    await terminal.click();
+    await page.locator(".notice").filter({hasText:"Open the app again"}).waitFor({state:"attached"});
+    await terminal.click();
+    await page.fill("#term-command", "verify forgekit");
+    await page.keyboard.press("Enter");
+    await page.click(".evidence-lens[open] .lens-live");
+    await page.locator("#work.active").waitFor();
+    assert.equal(page.url(), base + "work/forgekit/");
+  });
+
+  check("The selected Arabic form survives reload and the theme button names its next action", async page => {
+    await page.goto(base + "work/mizan/atlas/?word=rahim");
+    const selected = page.locator('.atlas-words [aria-pressed="true"]');
+    assert.equal(await selected.getAttribute("data-word"), "rahim");
+    await page.click('[data-word="rahma"]');
+    await page.reload();
+    assert.equal(await selected.getAttribute("data-word"), "rahma");
+    assert.equal(await page.innerText("h1"), "Research Atlas");
+    await page.goto(base);
+    const theme = page.locator("button.theme");
+    const before = await theme.getAttribute("aria-label");
+    await theme.click();
+    assert.equal(await theme.getAttribute("aria-label"), before.includes("dark") ? "Switch to light theme" : "Switch to dark theme");
+  },390);
 
   check("Clean routes ship distinct metadata and still load games on a fresh navigation", async page => {
     await page.goto(base + "arcade/teams/");

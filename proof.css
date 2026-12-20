@@ -27,5 +27,5 @@
 .calendar-events a:hover { color:var(--accent); }
 .calendar-limit,.calendar-events a span { color:var(--muted); font-size:.82rem; }
 .calendar-events h3 { font-size:1rem; margin:.4rem 0; }
-.calendar-head h2 { overflow-wrap:anywhere; }
-@media(max-width:600px) { .calendar-head .button { padding:.5rem; min-width:0; font-size:.87rem; } .calendar-head h2 { font-size:1.5rem; } }
+.calendar-head :is(h1,h2) { overflow-wrap:anywhere; }
+@media(max-width:600px) { .calendar-head .button { padding:.5rem; min-width:0; font-size:.87rem; } .calendar-head :is(h1,h2) { font-size:1.5rem; } }

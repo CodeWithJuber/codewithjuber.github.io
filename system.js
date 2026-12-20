@@ -57,9 +57,9 @@ window.setupSystem = function setupSystem(options) {
   };
   window.setMathWallpaper = (svg, hash) => {
     const art = svg.cloneNode(true);
-    art.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    art.removeAttribute("xmlns"); // XMLSerializer adds the namespace for SVG elements.
     savePref("lab-art", "data:image/svg+xml," + encodeURIComponent(new XMLSerializer().serializeToString(art)));
-    window.rememberDrawing(hash);
+    if (hash !== "lab/souvenir") window.rememberDrawing(hash);
     savePref("paper", "math");
     setPaper("math");
     sound("collect");
@@ -123,6 +123,18 @@ window.setupSystem = function setupSystem(options) {
       paragraph(how[id][1]);
       paragraph("Earn a star at " + card.dataset.goal + " points. Best scores stay in this browser.");
     } else {
+      const shortcuts = document.createElement("div");
+      shortcuts.className = "guide-shortcuts";
+      for (const route of ["work", "lab", "arcade", "files"]) {
+        const link = nav.querySelector('a[href="#' + route + '"]');
+        if (!link) continue;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = link.textContent.trim() + " shortcuts";
+        button.addEventListener("click", () => { drawer.close(); showActions(link); });
+        shortcuts.append(button);
+      }
+      guideBody.append(shortcuts);
       paragraph(phone() ? "Tap an app to open it. Hold a top-row icon for shortcuts. Swipe up on the bottom bar or tap it to go home." :
         "Select an app in the dock. Right-click Projects, Math Lab, Arcade or Files for shortcuts. You can also press Shift + F10. Drag the title bar to move a window or double-click it to expand.");
       paragraph(phone() ? "Press and hold the home screen background to make a folder or change the wallpaper." :
@@ -225,9 +237,11 @@ window.setupSystem = function setupSystem(options) {
   const actions = {
     "#work": [
       ["ForgeKit", "work/forgekit"], ["Mizan", "work/mizan"],
+      ["Research Atlas", "work/mizan/atlas"],
       ["Mizan Mind", "work/mizan-mind"], ["BurhanKit", "work/burhankit"], ["GitHub activity", "work/repos"]
     ],
     "#lab": [
+      ["Make a keepsake", "lab/souvenir"], ["Visible points", "lab/visibility"],
       ["Waves", "lab/wave/5/4/15"], ["Rose", "lab/rose/5/2/25"],
       ["Orbits", "lab/orbit/7/3/120"], ["Seeds", "lab/seeds/8/7/42"]
     ],

@@ -7,7 +7,7 @@
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8000);
     try {
-      const response = await fetch(url, { signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
+      const response = await window.juberRequest(url, { signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
       if (!response.ok) throw new Error('Unavailable');
       return await response.json();
     } finally { clearTimeout(timer); }
@@ -75,7 +75,8 @@
           label.hidden = false;
         });
         const failed = result.some(item => item.status === 'rejected');
-        status.textContent = (failed ? 'Some sources unavailable. Tried ' : 'Checked ') +
+        const limited = result.find(item => item.status === 'rejected' && /Rate limited until/.test(item.reason?.message || ''));
+        status.textContent = (limited ? 'Some sources unavailable. ' + limited.reason.message + '. Tried ' : failed ? 'Some sources unavailable. Tried ' : 'Checked ') +
           new Date(now).toLocaleString() + '. Select a metric for its source.';
       } catch {
         status.textContent = 'Could not check project activity. Try Refresh later.';
@@ -200,19 +201,30 @@
         const at = Date.now();
         settings.savePref(cacheKey, JSON.stringify({at,rows:data}));
         status.textContent = data.length ? 'Checked ' + new Date(at).toLocaleString() : 'No public events were returned.';
-      } catch {
-        status.textContent = 'GitHub is unavailable. Try Refresh later.';
+      } catch (error) {
+        const reason = /Rate limited until/.test(error?.message || '') ? error.message + '.' : 'GitHub is unavailable.';
+        status.textContent = reason + ' Try Refresh later. Explore ForgeKit, Mizan and BurhanKit on GitHub using the links below.';
         try {
           const saved = JSON.parse(settings.readPref(cacheKey));
           const age = Date.now() - saved?.at;
           if (Number.isFinite(saved?.at) && age >= 0 && age < 86400000 && saved.rows?.length) {
             renderEvents(saved.rows);
-            status.textContent = 'GitHub is unavailable. Showing events saved ' + new Date(saved.at).toLocaleString() + '.';
+            status.textContent = reason + ' Showing events saved ' + new Date(saved.at).toLocaleString() + '.';
           } else details.hidden = true;
         } catch { details.hidden = true; }
       } finally { refreshButton.disabled = false; }
     }
     filter.addEventListener('change',draw);
+    const fallback = document.createElement('p');
+    fallback.className = 'calendar-limit';
+    fallback.textContent = 'Explore public projects · ';
+    for (const name of ['forgekit','mizan','burhankit']) {
+      const link = document.createElement('a');
+      link.href = 'https://github.com/CodeWithJuber/' + name;
+      link.textContent = name + ' ↗';
+      fallback.append(link, document.createTextNode('  '));
+    }
+    section.append(fallback);
     refreshButton.addEventListener('click',refresh);
     if (settings.readPref('auto-refresh') !== 'false') refresh();
     else status.textContent = 'Automatic refresh is off. Select Refresh to check.';

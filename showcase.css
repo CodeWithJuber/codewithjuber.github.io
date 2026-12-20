@@ -33,7 +33,7 @@
   padding: 1.4rem 1.5rem;
   border-bottom: 1px solid var(--line);
 }
-.showcase-top h2 {
+.showcase-top :is(h1,h2) {
   font-size: clamp(2.5rem, 4vw, 3.7rem);
 }
 .showcase-tag,

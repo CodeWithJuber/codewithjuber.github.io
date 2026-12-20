@@ -7,7 +7,7 @@ window.setupTerminal = function (section) {
   const history = [];
   let cursor = 0;
   const routes = { home:'top', projects:'work', work:'work', lab:'lab', arcade:'arcade', files:'files', contact:'contact', about:'journey', writing:'writing', recognition:'evidence', calendar:'calendar', experience:'experience', research:'lab/visibility', forgekit:'work/forgekit', mizan:'work/mizan', teams:'arcade/teams' };
-  const commands = ['help','whoami','skills','projects','hire','open','clear'];
+  const commands = ['help','whoami','skills','projects','hire','open','verify','clear'];
   function line(text, kind) {
     const row = document.createElement('div');
     row.className = 'term-line ' + (kind || '');
@@ -27,11 +27,14 @@ window.setupTerminal = function (section) {
     else if (verb === 'skills') line('Java · Spring Boot · Node.js · React · PostgreSQL · AWS\nHosting infrastructure, developer tools and Arabic language research.');
     else if (verb === 'projects') line('ForgeKit · Mizan · Mizan Mind · BurhanKit\nType open projects to explore interactive demos.');
     else if (verb === 'hire') {
-      line('Let’s talk. Open Contact for my current email and profiles.');
-      const link = document.querySelector('.contact .email');
-      if (link && /^mailto:/i.test(link.getAttribute('href') || '')) {
+      line('Let’s talk. You can also type open contact to see my profiles.');
+      const link = document.querySelector('.contact-linkedin');
+      if (link) {
         const a = document.createElement('a'); a.href = link.getAttribute('href'); a.textContent = link.textContent; output.append(a);
       }
+    } else if (verb === 'verify' && args.join(' ') === 'forgekit') {
+      location.hash = 'work/forgekit';
+      setTimeout(() => window.openEvidenceMode?.(), 0);
     } else if (verb === 'open' && Object.hasOwn(routes, args.join(' '))) location.hash = routes[args.join(' ')];
     else if (verb === 'open') line('Choose an app listed under help.');
     else line('Command not found. Type help to see what is available.');

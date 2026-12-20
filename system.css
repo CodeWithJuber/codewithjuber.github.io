@@ -61,14 +61,14 @@ dialog { overscroll-behavior: contain; }
 .files .files-folder-icon { background:center / contain no-repeat url("./assets/images/files.svg"); width:3.4rem; height:3.4rem; color:transparent; }
 .files .files-folder:nth-child(2) .files-folder-icon { filter:hue-rotate(58deg); }
 .files .files-folder:nth-child(3) .files-folder-icon { filter:hue-rotate(-63deg); }
-.files .files-head h2 { margin:0; }
+.files .files-head :is(h1,h2) { margin:0; }
 .files .files-eyebrow { display:none; }
 .desktop .content>.files { min-height:min(24rem,100%); }
 .desktop .files .files-list .files-row { overflow-wrap:anywhere; }
 .files .files-search input { font-size:1rem; }
 .contact-heading { display:flex; gap:1rem; align-items:center; }
 .contact-heading img { border-radius:50%; }
-.contact .contact-heading h2 { margin:0; }
+.contact .contact-heading :is(h1,h2) { margin:0; }
 .contact-email, .channels a { display:flex; align-items:center; justify-content:space-between; gap:.4rem; }
 .contact-email { margin-block:1.15rem; }
 .contact .email { color:var(--accent); font-size:clamp(1rem, 3vw, 1.65rem); font-weight:680; letter-spacing:-.04em; overflow-wrap:anywhere; }

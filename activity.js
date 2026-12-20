@@ -194,7 +194,7 @@ window.setupActivity = function ({ work, readPref, savePref, notify }) {
     refresh.disabled = true;
     renderList();
     try {
-      const response = await fetch(
+      const response = await window.juberRequest(
         "https://api.github.com/users/CodeWithJuber/repos?type=owner&sort=pushed&per_page=30",
         {
           signal: controller.signal,

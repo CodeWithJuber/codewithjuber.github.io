@@ -4,7 +4,7 @@
   justify-content: space-between;
   gap: 1rem;
 }
-.lab-heading h2 {
+.lab-heading :is(h1,h2) {
   margin-bottom: 0.35rem !important;
 }
 .lab-heading p,

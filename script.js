@@ -1,5 +1,6 @@
 const panel = document.querySelector(".window");
 const content = document.querySelector(".content");
+content.querySelector(".route-intro")?.remove();
 const bar = document.querySelector(".titlebar");
 const mode = document.querySelector(".mode");
 const expand = document.querySelector(".expand");
@@ -80,8 +81,47 @@ document.body.addEventListener("click", (event) => {
   }
 });
 
+// Reading view has one document title. A standalone window owns its visible title.
+function headingLevel(node, level) {
+  if (!node || node.localName === level) return node;
+  const next = document.createElement(level);
+  for (const {name, value} of node.attributes) next.setAttribute(name, value);
+  next.append(...node.childNodes);
+  node.replaceWith(next);
+  return next;
+}
+const toolRoutes = new Set(["work", "lab", "terminal", "calendar"]);
+let loadingTools = false;
+function loadTools(focus) {
+  if (loadingTools) return;
+  loadingTools = true;
+  const loader = document.createElement("script");
+  loader.src = document.querySelector('meta[name="juberos-tools"]').content;
+  const progress = window.setTimeout(() => notify("Opening tools…"), 250);
+  const finish = () => {
+    window.clearTimeout(progress);
+    panel.removeAttribute("aria-busy");
+    loadingTools = false;
+    const current = window.appHash().slice(1).split("/")[0];
+    if (isDesktop() && !toolRoutes.has(current)) return;
+    if (window.openShowcase) showScreen(focus);
+    else {
+      loader.remove();
+      history.replaceState(null, "", window.shareWindow("top"));
+      setView(true, false);
+      notify("Couldn’t load the tools. Open the app again to retry.");
+    }
+  };
+  loader.onload = loader.onerror = finish;
+  panel.setAttribute("aria-busy", "true");
+  document.head.append(loader);
+}
 function showScreen(focus = true) {
   const [key, ...parameters] = window.appHash().slice(1).split("/");
+  if (!window.openShowcase && (!isDesktop() || toolRoutes.has(key))) {
+    return loadTools(focus);
+  }
+  headingLevel(content.querySelector("h1"), "h2");
   if (!isDesktop() && key === "work" && parameters.length) return setView(true, focus);
   panel.getAnimations().filter((animation) => animation.id === "minimizing").forEach((animation) => animation.cancel());
   const app = ["lab", "arcade", "files", "calendar", "terminal"].includes(key);
@@ -102,7 +142,8 @@ function showScreen(focus = true) {
     window.openShowcase(screens.get("work"), parameters);
     activity.projects(key === "work" ? parameters[0] : "");
   }
-  window.renderProof({route, parameters, readPref, savePref});
+  window.renderProof?.({route, parameters, readPref, savePref});
+  window.renderAtlas?.({route, parameters});
   window.updateWindowMeta(closed ? "desktop" : [route, ...parameters].join("/"));
   lastAddress = location.href;
   panel.hidden = closed;
@@ -120,10 +161,12 @@ function showScreen(focus = true) {
     section.classList.toggle("active", section === screen);
   }
   if (isDesktop()) {
+    if (key === "terminal") window.setupTerminal(screen);
     if (key === "lab") {
       if (!mathLab) {
         mathLab = window.setupMathLab(screen, motion);
         visibilityGrid = window.setupVisibility(screen);
+        souvenir = window.setupSouvenir(screen, {motion, notify, readPref, savePref});
         const saved = readPref("lab-draft") || readPref("lab-design");
         if (saved && !parameters.length) mathLab.restore(saved.split("/").slice(1));
         screen.addEventListener("change", () => savePref("lab-draft", mathLab.link()));
@@ -134,19 +177,23 @@ function showScreen(focus = true) {
       if (!restoring && parameters[0] === "visibility") visibilityGrid.restore(new URLSearchParams(location.search).get("grid"));
       else if (parameters.length && !restoring) mathLab.restore(parameters);
       screen.classList.toggle("show-visibility", parameters[0] === "visibility");
+      souvenir.show(parameters[0] === "souvenir");
     }
     if (key === "arcade") openGame(parameters[0]);
     if (key === "files" && !restoring) window.openFiles(screen, parameters, readPref("drawings"));
     link?.setAttribute("aria-current", "page");
-    const detailTitle = screen.querySelector(".showcase-browser:not([hidden]) h2, .repo-browser:not([hidden]) h2, .game-room:not([hidden]) h2, .files-crumbs [aria-current], .show-visibility .visibility-view h2");
+    const detailTitle = screen.querySelector(".atlas-open .atlas-title, .show-souvenir .souvenir-title") ||
+      screen.querySelector(".showcase-browser:not([hidden]) h2, .repo-browser:not([hidden]) h2, .game-room:not([hidden]) h2, .files-crumbs [aria-current], .show-visibility .visibility-view h2");
     const title = detailTitle?.textContent || link?.textContent.trim() || screen.querySelector("h2")?.textContent;
+    const heading = detailTitle?.matches("h2") ? detailTitle : screen.querySelector("h2");
+    headingLevel(heading, "h1");
     bar.querySelector(".window-title").textContent = screen.id === "top" ? "Welcome" : title;
     const icon = screen.id === "writing" ? "pixel notebook" : "pixel trophy";
     bar.querySelector(".caption .pixel").className = link?.querySelector(".pixel")?.className || icon;
     if (!restoring) {
       screen.scrollTop = 0;
       resetPosition();
-      const detail = detailTitle && /^[a-z0-9-]+$/.test(parameters[0] || "") ? "/" + parameters[0] : "";
+      const detail = detailTitle && parameters.every(p => /^[a-z0-9-]+$/.test(p)) && parameters.length ? "/" + parameters.join("/") : "";
       if (route !== "files" || detail) activity.remember("#" + route + detail, title);
     }
   } else if (focus && screen.id === "top") {
@@ -154,6 +201,8 @@ function showScreen(focus = true) {
   } else if (focus) {
     screen.scrollIntoView();
   }
+  if (!isDesktop()) headingLevel(document.querySelector("#hero-title"), "h1");
+  document.dispatchEvent(new Event("juberroutechange"));
   if (focus) screen.focus({ preventScroll: true });
   if (route === "terminal" && !onPhone() && !document.querySelector("dialog[open]")) screen.querySelector("input")?.focus({preventScroll:true});
 }
@@ -218,7 +267,8 @@ function notify(message) {
 function setNight(night) {
   document.body.classList.toggle("night", night);
   theme.setAttribute("aria-pressed", String(night));
-  theme.title = night ? "Switch to light" : "Night mode";
+  theme.title = night ? "Switch to light theme" : "Switch to dark theme";
+  theme.setAttribute("aria-label", theme.title);
   document.querySelector('meta[name="theme-color"]').content = night ? "#1c192b" : "#fffaf6";
 }
 const useShareSheet = typeof navigator.share === "function" && /^(ios|android)$/.test(platform());
@@ -232,15 +282,16 @@ share.addEventListener("click", async () => {
   try {
     const lab = content.querySelector("#lab.active");
     const name = window.appHash().slice(1) || "top";
-    const url = window.shareWindow(name, lab && mathLab && !name.startsWith("lab/visibility") ? mathLab.link() : "");
+    const curve = lab && mathLab && !["lab/visibility", "lab/souvenir"].includes(name);
+    const url = window.shareWindow(name, curve ? mathLab.link() : "");
     if (lab && name === "lab/visibility" && visibilityGrid) url.searchParams.set("grid", visibilityGrid.link());
     if (useShareSheet) {
-      const title = currentGame && !room.hidden && screens.get("arcade").classList.contains("active") ? room.querySelector("h2").textContent : bar.querySelector(".window-title").textContent;
+      const title = currentGame && !room.hidden && screens.get("arcade").classList.contains("active") ? room.querySelector("#current-title").textContent : bar.querySelector(".window-title").textContent;
       await navigator.share({ title: title + " · JuberOS", url: url.href });
       return;
     }
     await navigator.clipboard.writeText(url.href);
-    notify(lab && !name.startsWith("lab/visibility") ? "Curve link copied" : "Link copied");
+    notify(curve ? "Curve link copied" : "Link copied");
   } catch (error) {
     if (error.name !== "AbortError") notify("Copy the link from your address bar");
   }
@@ -400,6 +451,7 @@ if (computer && frames) {
 
 let mathLab;
 let visibilityGrid;
+let souvenir;
 
 // Preferences are local to this browser, including when it is offline.
 const sessionPrefs = new Map();
@@ -579,7 +631,7 @@ async function openGame(id) {
   const cancel = new AbortController();
   const { signal } = cancel;
   currentGame = { id, cancel };
-  room.querySelector("h2").textContent = card.querySelector("span").textContent;
+  room.querySelector("#current-title").textContent = card.querySelector("span").textContent;
   phone.game(id);
   stage.dataset.game = id;
   stage.textContent = "Loading game…";
@@ -716,6 +768,15 @@ function addEntry(link, name, kind, icon) {
 for (const link of nav.querySelectorAll("a")) {
   addEntry(link, link.textContent.trim(), link.hasAttribute("download") ? "PDF" : "App", link.firstElementChild);
 }
+for (const [route, label, icon] of [
+  ["work/mizan/atlas","Research Atlas · Arabic roots","work"],
+  ["lab/souvenir","Make a mathematical keepsake","lab"],
+  ["lab/visibility","Visible and hidden points","lab"]
+]) {
+  const shortcut = document.createElement("a");
+  shortcut.href = "#" + route;
+  addEntry(shortcut, label, "Explore", nav.querySelector('a[href="#' + icon + '"] .pixel'));
+}
 for (const card of games.values()) {
   addEntry(card, card.querySelector("span").textContent, "Game", card.querySelector("img"));
 }
@@ -830,9 +891,9 @@ const phone = window.setupSystem({
   readPref, savePref, suspendGame, notify, launchSearch, mode, settingsButton, searchButton,
   gameId: () => currentGame?.id
 });
-window.setupTerminal(screens.get("terminal"));
 window.setupDesktopFiles({readPref, savePref, suspendGame, notify});
 window.setupVisit({readPref, savePref, notify, motion});
+window.setupEvidenceMode({readPref, savePref, notify, motion});
 mode.hidden = false;
 window.setupSettings({
   prefs, panel, layout, appearance, clock, systemMotion, motion, compactScreen, layouts, activity, phone,

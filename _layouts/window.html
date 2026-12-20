@@ -1,4 +1,29 @@
 {%- capture shell -%}{% include index.html %}{%- endcapture -%}
+{%- assign parts = shell | split: '<!-- shell-assets -->' -%}
+{%- assign route_script = 'routes.js?v=' | append: site.data.bundles.routes -%}
+{%- capture shell -%}
+{{ parts.first | replace: 'routes.js', route_script }}<link rel="stylesheet" href="{{ site.data.bundles.css }}">
+    <meta name="juberos-tools" content="{{ site.data.bundles.tools }}">
+    {% assign app = page.url | split: '/' | slice: 1 | first %}
+    {% if app == "work" or app == "lab" or app == "calendar" or app == "terminal" %}<script defer src="{{ site.data.bundles.tools }}"></script>{% endif %}
+    <script defer fetchpriority="high" src="{{ site.data.bundles.js }}"></script>{{ parts.last }}
+{%- endcapture -%}
+{%- if page.url != '/' -%}
+  {%- capture intro -%}
+    <article class="route-intro">
+      <a href="/">JuberOS</a>
+      <h1>{{ page.title | escape }}</h1>
+      <p>{{ page.description | escape }}</p>
+      {% if page.instructions %}<p>{{ page.instructions | escape }}</p>{% endif %}
+      {% if page.reference %}<a href="{{ page.reference | escape }}">Explore the source ↗</a>{% endif %}
+    </article>
+  {%- endcapture -%}
+  {%- capture breadcrumbs -%}
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"JuberOS","item":"https://jubershaikh.com/"},{"@type":"ListItem","position":2,"name":{{ page.title | jsonify }},"item":"https://jubershaikh.com{{ page.url }}"}]}</script>
+  {%- endcapture -%}
+  {%- assign article = '<div class="content">' | append: intro -%}
+  {%- assign schema = breadcrumbs | append: '</head>' -%}
+  {%- assign shell = shell | replace: '<h1 id="hero-title">Juber Shaikh</h1>', '<h2 id="hero-title">Juber Shaikh</h2>' | replace: '<div class="content">', article | replace: '</head>', schema -%}
 {%- if page.noindex -%}
   {%- assign shell = shell | replace: '</head>', '<meta name="robots" content="noindex,follow"></head>' -%}
 {%- endif -%}
@@ -7,3 +32,6 @@
 {%- assign og = '<meta property="og:url" content="https://jubershaikh.com' | append: page.url | append: '">' -%}
 {%- assign canonical = '<link rel="canonical" href="https://jubershaikh.com' | append: page.url | append: '">' -%}
 {{ shell | replace: '"./', '"/' | replace: ', ./assets/', ', /assets/' | replace: 'Juber Shaikh | Full-Stack Engineer &amp; Hostlelo Founder', title | replace: 'Explore Juber Shaikh’s software and research projects in Dubai, including ForgeKit, Mizan, Mizan Mind and BurhanKit. Try Math Lab and nine browser games.', description | replace: '<meta property="og:url" content="https://jubershaikh.com/">', og | replace: '<link rel="canonical" href="https://jubershaikh.com/">', canonical }}
+{%- else -%}
+{{ shell }}
+{%- endif -%}

@@ -3,7 +3,7 @@ window.setupVisibility = function (lab) {
   const toggle = document.createElement("a");
   toggle.className = "visibility-toggle";
   toggle.href = "#lab/visibility";
-  toggle.textContent = "Explore visible & hidden points →";
+  toggle.textContent = "Visible points →";
   lab.querySelector(".lab-presets").after(toggle);
   const view = document.createElement("div");
   view.className = "visibility-view";

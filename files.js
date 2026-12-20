@@ -156,7 +156,11 @@
     const shell = document.createElement("div");
     shell.className = "files-shell";
     shell.innerHTML = `<div class="files-head"><div><p class="files-eyebrow">JUBER’S DESKTOP</p><h2>Files</h2></div><label class="files-search"><span class="files-sr">Search files</span><input type="search" placeholder="Search files" autocomplete="off"></label></div><nav class="files-crumbs" aria-label="File location"><a href="#files">Files</a>${folder ? `<span aria-hidden="true">›</span><span aria-current="page"></span>` : ""}</nav><div class="files-content"></div>`;
-    if (folder) shell.querySelector("[aria-current=page]").textContent = folder.title;
+    if (folder) {
+      shell.querySelector("[aria-current=page]").textContent = folder.title;
+      shell.querySelector(".files-head h2").textContent = folder.title;
+    }
+    if (section.classList.contains("active")) headingLevel(shell.querySelector(".files-head h2"), "h1");
     if (personal?.parent) {
       const parent = load("personal").find(item => item.id === personal.parent);
       if (parent) {
