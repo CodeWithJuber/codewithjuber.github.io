@@ -1,0 +1,26 @@
+/* Optional icon finishes retain the device-specific icon artwork and shape. */
+body.desktop[data-icon-style="glass"] :is(.shortcuts .pixel,.phone-launcher .app-icon,.preview-window .pixel,.brand .pixel,.desk-icons .pixel,.desk-art) {
+  filter: saturate(1.14) drop-shadow(0 3px 4px #10172b40);
+  box-shadow: inset 0 1px 2px #ffffffb5, inset 0 -2px 3px #111a3b35, 0 2px 6px #151b3330;
+}
+body.desktop[data-icon-style="mono"] :is(.shortcuts .pixel,.phone-launcher .app-icon,.preview-window .pixel,.brand .pixel,.desk-icons .pixel,.desk-art) {
+  filter: grayscale(1) contrast(1.1);
+}
+body.desktop[data-icon-style="tinted"] :is(.shortcuts .pixel,.phone-launcher .app-icon,.preview-window .pixel,.brand .pixel,.desk-icons .pixel,.desk-art) {
+  filter: grayscale(1) sepia(.35) saturate(.8);
+  box-shadow: inset 0 0 0 2px var(--control), 0 2px 5px #171a3228;
+}
+body.desktop[data-icon-style="tinted"] :is(.desk-art > svg,.pin-folder .desk-art > svg) { color:var(--control); }
+body.desktop.night[data-icon-style="glass"] :is(.shortcuts .pixel,.phone-launcher .app-icon,.preview-window .pixel,.brand .pixel,.desk-icons .pixel,.desk-art) {
+  box-shadow: inset 0 1px 2px #ffffffa0, inset 0 -2px 3px #0008, 0 3px 8px #0006;
+}
+@media (forced-colors: active) {
+  body.desktop[data-icon-style] :is(.shortcuts .pixel,.phone-launcher .app-icon,.preview-window .pixel,.brand .pixel,.desk-icons .pixel,.desk-art) { filter:none; box-shadow:none; }
+}
+body.desktop[data-icon-style="tinted"] :is(.shortcuts .pixel,.phone-launcher .app-icon,.preview-window .pixel,.brand .pixel,.desk-icons .pixel) {
+  position:relative; filter:none; background-color:var(--control); border-radius:23%;
+}
+body.desktop[data-icon-style="tinted"] :is(.shortcuts .pixel,.phone-launcher .app-icon,.preview-window .pixel,.brand .pixel,.desk-icons .pixel)::after {
+  content:""; position:absolute; inset:0; pointer-events:none; background:var(--control); mix-blend-mode:color; border-radius:inherit;
+}
+body.desktop[data-icon-style="tinted"] .phone-launcher .app-icon { border-radius:var(--app-radius); }

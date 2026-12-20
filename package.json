@@ -1,0 +1,10 @@
+{
+  "name": "juberos-portfolio",
+  "private": true,
+  "scripts": {
+    "test": "node --test _tests/*.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

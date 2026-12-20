@@ -1,0 +1,9 @@
+{%- capture shell -%}{% include index.html %}{%- endcapture -%}
+{%- if page.noindex -%}
+  {%- assign shell = shell | replace: '</head>', '<meta name="robots" content="noindex,follow"></head>' -%}
+{%- endif -%}
+{%- assign title = page.title | append: ' | Juber Shaikh' | escape -%}
+{%- assign description = page.description | escape -%}
+{%- assign og = '<meta property="og:url" content="https://jubershaikh.com' | append: page.url | append: '">' -%}
+{%- assign canonical = '<link rel="canonical" href="https://jubershaikh.com' | append: page.url | append: '">' -%}
+{{ shell | replace: '"./', '"/' | replace: ', ./assets/', ', /assets/' | replace: 'Juber Shaikh | Full-Stack Engineer &amp; Hostlelo Founder', title | replace: 'Explore Juber Shaikh’s software and research projects in Dubai, including ForgeKit, Mizan, Mizan Mind and BurhanKit. Try Math Lab and nine browser games.', description | replace: '<meta property="og:url" content="https://jubershaikh.com/">', og | replace: '<link rel="canonical" href="https://jubershaikh.com/">', canonical }}

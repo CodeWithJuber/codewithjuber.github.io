@@ -1,0 +1,33 @@
+.desktop[data-paper="custom"] .wallpaper { background-image:var(--custom-wallpaper); background-position:center; background-size:cover; }
+.own-wallpaper { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .8rem; margin:.7rem 1rem; }
+.prefs .own-wallpaper label { margin:0; min-height:44px; }
+.wallpaper-upload { position:relative; display:inline-flex!important; align-items:center; padding:.45rem .75rem; border:1px solid var(--line); border-radius:var(--tool-radius,.7rem); background:var(--button); cursor:pointer; }
+.wallpaper-upload input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.wallpaper-upload:focus-within { outline:3px solid var(--accent); outline-offset:2px; }
+.prefs .custom-choice { display:flex; gap:.4rem; }
+.wallpaper-remove { color:var(--accent); min-height:44px; font-weight:600; }
+.own-wallpaper [role=status] { flex-basis:100%; color:var(--muted); font-size:.8rem; }
+.own-wallpaper [role=status]:empty { display:none; }
+
+/* Original studies inspired by orbital paths, mathematical grids and desert light. */
+.desktop[data-paper="aurora"] { --art-wall: radial-gradient(ellipse at 12% 78%,#f4a391 0%,transparent 37%),radial-gradient(ellipse at 85% 16%,#9865da 0%,transparent 40%),linear-gradient(135deg,#101b50,#235b83 55%,#271349); }
+.desktop[data-paper="orbit-grid"] { --art-wall: repeating-radial-gradient(ellipse 48% 58% at 25% 75%,transparent 0 20px,#80ebd34a 21px 22px,transparent 23px 35px),linear-gradient(125deg,#071e35,#154c56 55%,#25204a); }
+.desktop[data-paper="dunes"] { --art-wall: radial-gradient(ellipse at 90% 92%,#c1685f 0 24%,transparent 24.3%),radial-gradient(ellipse at 25% 115%,#c68b70 0 39%,transparent 39.2%),linear-gradient(145deg,#171a4a,#594678 55%,#e09b8a); }
+.desktop:is([data-paper="aurora"],[data-paper="orbit-grid"],[data-paper="dunes"]) .wallpaper { background-image:var(--art-wall); }
+.desktop:is([data-paper="aurora"],[data-paper="orbit-grid"],[data-paper="dunes"]) .pref-preview { --preview-art:var(--art-wall); }
+.backgrounds [value="aurora"] + span::before { background:radial-gradient(ellipse at 12% 78%,#f4a391,transparent 37%),radial-gradient(ellipse at 85% 16%,#9865da,transparent 40%),linear-gradient(135deg,#101b50,#235b83 55%,#271349); }
+.backgrounds [value="orbit-grid"] + span::before { background:repeating-radial-gradient(ellipse 48% 58% at 25% 75%,transparent 0 8px,#80ebd38a 9px 10px,transparent 11px 15px),linear-gradient(125deg,#071e35,#154c56 55%,#25204a); }
+.backgrounds [value="dunes"] + span::before { background:radial-gradient(ellipse at 90% 92%,#c1685f 0 24%,transparent 24.3%),radial-gradient(ellipse at 25% 115%,#c68b70 0 39%,transparent 39.2%),linear-gradient(145deg,#171a4a,#594678 55%,#e09b8a); }
+.desktop[data-os] .wallpaper { background-size:var(--wall-fit,cover); background-position:var(--wall-position,center); filter:blur(var(--wall-blur,0px)); }
+.desktop[data-os].night .wallpaper { filter:brightness(.6) blur(var(--wall-blur,0px)); }
+.desktop .pref-preview::before { background-size:var(--wall-fit,cover); background-position:var(--wall-position,center); filter:blur(var(--wall-blur,0px)); }
+.desktop.night .pref-preview::before { filter:brightness(.6) blur(var(--wall-blur,0px)); }
+.wallpaper-options { padding:0; }
+.prefs .wallpaper-options label { margin:0; padding:.35rem 1rem; min-height:3.1rem; border-top:1px solid var(--line); }
+.wallpaper-options input[type="range"] { width:40%; margin-left:auto; }
+.wallpaper-options output { min-width:3.1rem; text-align:right; font-size:.8rem; color:var(--muted); }
+.desktop[data-os]:is([data-paper="system"],[data-paper="dubai"],[data-paper="custom"],[data-paper="observatory"]) .wallpaper {
+  background-size:var(--wall-fit,cover); background-position:var(--wall-position,center); background-repeat:no-repeat; background-color:#151d37;
+}
+.desktop[data-os].night[data-paper="system"] .wallpaper { filter:brightness(.6) blur(var(--wall-blur,0px)); }
+.desktop[data-os] .pref-preview::before { background-repeat:no-repeat; }

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 64">
+  <defs>
+    <linearGradient id="code" x2=".3" y2="1"><stop stop-color="#6956bb"/><stop offset="1" stop-color="#25243f"/></linearGradient>
+    <linearGradient id="balance" x2="0" y2="1"><stop stop-color="#09b49e"/><stop offset="1" stop-color="#057269"/></linearGradient>
+    <linearGradient id="idea" x2=".4" y2="1"><stop stop-color="#ffe275"/><stop offset="1" stop-color="#f48022"/></linearGradient>
+    <linearGradient id="measure" x2=".5" y2="1"><stop stop-color="#41c1ff"/><stop offset="1" stop-color="#1c4bd8"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#code)"/>
+  <rect x="7" y="11" width="50" height="42" rx="7" fill="#10152b"/>
+  <path d="m16 24 9 8-9 8m15 0h14" fill="none" stroke="#7ffce8" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="64" width="64" height="64" rx="14" fill="url(#balance)"/>
+  <path d="M96 10v40m-12 0h24M75 23l42-7m-37 6-8 13h16zm32-5-8 13h16z" fill="none" stroke="white" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M70 35h20c-1 11-19 11-20 0m32-5h20c-1 11-19 11-20 0" fill="#a0f8e3"/>
+  <rect x="128" width="64" height="64" rx="14" fill="url(#idea)"/>
+  <path d="M153 44c0-6-9-9-9-18a16 16 0 1 1 32 0c0 9-9 12-9 18z" fill="#fff"/>
+  <path d="m154 27 6 6 6-6m-6 6v12" fill="none" stroke="#fb9936" stroke-width="3" stroke-linecap="round"/>
+  <path d="M153 49h14m-11 5h8" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="192" width="64" height="64" rx="14" fill="url(#measure)"/>
+  <rect x="205" y="10" width="33" height="43" fill="white" rx="5"/>
+  <path d="M212 20h18m-18 7h10" stroke="#3893f8" stroke-linecap="round" stroke-width="3.5"/>
+  <circle cx="232" cy="40" r="10.5" stroke="#173790" stroke-width="4" fill="#c7f3ff"/>
+  <path d="m240 48 7 7" stroke="#173790" stroke-width="5" stroke-linecap="round"/>
+</svg>

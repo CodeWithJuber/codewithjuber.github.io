@@ -1,0 +1,17 @@
+/* The handle belongs to the floating desktop window only. */
+.window-resize { display:none; }
+.desktop:not(.handheld):not(.full-page) .window:not(.expanded) .window-resize {
+  display:block; position:absolute; right:0; bottom:0; z-index:2;
+  width:2rem; height:2rem; border-radius:0 0 1rem 0; cursor:nwse-resize;
+  touch-action:none; color:var(--muted); opacity:.55;
+}
+.window-resize::after {
+  content:""; position:absolute; right:.38rem; bottom:.38rem; width:.65rem; height:.65rem;
+  background:repeating-linear-gradient(135deg,transparent 0 3px,currentColor 3px 4px,transparent 4px 6px);
+}
+.window-resize:is(:hover,:focus-visible) { opacity:1 !important; }
+.desktop:not(.handheld):not(.full-page) .window.user-sized:not(.expanded) {
+  width:var(--window-width); height:var(--window-height); max-width:calc(100% - 20px); max-height:none;
+}
+.desktop:not(.handheld):not(.full-page) .window.user-sized:not(.expanded) .content { flex:1; }
+@media print, (max-width:850px) { .window-resize { display:none !important; } }

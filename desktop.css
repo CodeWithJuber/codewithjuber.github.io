@@ -1,0 +1,92 @@
+/* The desktop files live behind the window in its own grid track. */
+.desk-icons, body:not(.desktop) :is(#terminal,#calendar) { display:none; }
+@media screen and (min-width:640px) {
+  .desktop:not(.full-page,.handheld,.no-desk-icons) .desk-icons {
+    grid-area:2/1; align-self:stretch; justify-self:end; position:relative; width:6.2rem;
+    margin:.7rem .65rem 0; display:flex; flex-direction:column; gap:.45rem; overflow:auto;
+    scrollbar-width:thin; padding:.25rem .15rem; color:#fff;
+  }
+  .desktop:is([data-desk-align="left"],[data-desk-align="auto"][data-os="windows"]) .desk-icons { justify-self:start; }
+  .desktop[data-desk-align="left"][data-os="linux"] .desk-icons { margin-left:7.4rem; }
+}
+@media(min-width:640px) and (max-width:1085px) {
+  .desktop .desk-icons:has(~ .window:not([hidden])) { visibility:hidden; }
+}
+.desktop .desk-icons:has(~ .window.expanded:not([hidden])) { visibility:hidden; }
+.desk-icons :is(a,button) {
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.24rem;
+  padding:.38rem .22rem; min-height:4.7rem; flex:none; text-align:center; font-size:.8rem; font-weight:550;
+  line-height:1.25; text-shadow:0 1px 3px #000,0 1px 6px #030524bb; border-radius:.62rem;
+}
+.desk-icons :is(a,button):is(:focus-visible,:hover) { outline:1px solid #fff6; outline-offset:-1px; background:#20306540; }
+.desk-icons .app-icon { position:relative; }
+.desk-icons .pixel { display:block; width:2.95rem; filter:drop-shadow(0 3px 3px #05052544); scale:var(--icon-scale,1); }
+.desk-icons .app-name, .pin-folder .app-name { max-width:100%; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow-wrap:anywhere; }
+.desk-icons .desk-add span { width:2.25rem; height:2.25rem; display:grid; place-content:center; font-size:1.5rem; font-weight:350; border:1px dashed #fffd; background:#15153540; border-radius:.75rem; }
+.bin-count { position:absolute; right:-.4rem; top:-.22rem; background:#c71b3c; color:white; min-width:1.27rem; line-height:1.27rem; font-size:.75rem; border-radius:1rem; text-shadow:none; }
+.desktop .desk-menu { margin:0; padding:.34rem; background:var(--sheet); width:min(16rem,94vw); border-radius:var(--tool-radius); max-height:85dvh; overflow:auto; }
+.desktop .desk-menu::backdrop { background:transparent; backdrop-filter:none; }
+.desk-menu button { width:100%; display:block; text-align:left; font-size:.89rem; min-height:2.15rem; padding:.45rem .82rem; border-radius:.45rem; overflow-wrap:anywhere; }
+.desk-menu hr { margin:.3rem .6rem; border:0; border-top:1px solid var(--line); }
+.desk-menu .destructive { color:#b5263a; }
+.night .desk-menu .destructive { color:#ff98ac; }
+.desk-menu button:is(:hover,:focus-visible) { background:var(--control); color:#fff; outline:none; }
+.handheld.desktop .desk-menu { width:min(100%,32rem); max-width:100%; padding:.6rem .6rem max(.8rem,var(--safe-bottom)); margin:auto auto 0; inset:auto 0 0 !important; border-radius:1.45rem 1.45rem 0 0; }
+.handheld.desktop .desk-menu::backdrop { background:#18182a66; backdrop-filter:blur(5px); }
+.handheld .desk-menu button { font-size:1rem; min-height:46px; }
+
+body[data-os] .pixel:is(.prompt-icon,.calendar-icon,.notebook,.award-icon,.note-icon,.bin-icon) {
+  background:var(--art) center / 100% 100% no-repeat;
+  border-radius:23%; image-rendering:auto;
+}
+body[data-os] .pixel.prompt-icon { --art:url("./assets/images/term.svg"); }
+body[data-os] .pixel.calendar-icon { --art:url("./assets/images/calendar.svg"); }
+body[data-os] .pixel.award-icon { --art:url("./assets/images/award.svg"); }
+body[data-os] .pixel.notebook { --art:url("./assets/images/write.svg"); }
+body[data-os] .pixel.note-icon { --art:url("./assets/images/note.svg"); }
+body[data-os] .pixel.bin-icon { --art:url("./assets/images/trash.svg"); }
+.handheld .phone-grid { row-gap:clamp(.65rem,1.8svh,1.15rem); }
+.phone-grid a:nth-child(n+5) { --icon-light:#e7edff; }
+.handheld .phone-grid a.pin-folder { --icon-light:#daeeff; }
+.handheld.desktop.no-feature .featured-game { visibility:hidden; pointer-events:none; }
+.handheld.desktop .phone-grid a { min-width:0; }
+.handheld.desktop .phone-grid .app-name { text-align:center; font-size:clamp(.64rem,3.04vw,.84rem); }
+@media(max-height:745px) {
+  .handheld.desktop.at-home .phone-launcher { row-gap:.66rem; padding-top:1rem; }
+  .handheld.desktop.at-home .featured-game { padding:.35rem .72rem; }
+  .handheld.desktop.at-home .featured-game img { width:2.4rem; }
+}
+@media(max-height:648px) {
+  .handheld.desktop.at-home .phone-launcher { row-gap:.48rem; padding-top:.66rem; }
+  .handheld.desktop.at-home .featured-game { display:none; }
+  .handheld.desktop .phone-grid { row-gap:.56rem; }
+  .handheld.desktop.at-home .profile-widget .hero-copy { padding-block:.6rem; }
+}
+@media(min-width:851px) {
+  .desktop:not(.handheld)[data-os] .shortcuts { grid-template-columns:repeat(13,minmax(0,1fr)); width:min(97vw,65rem); }
+  .desktop:not(.handheld) .shortcuts a { min-width:0; font-size:.71rem; }
+  .desktop:not(.handheld) .shortcuts a[href="#evidence"] { font-size:.66rem; }
+}
+@media(min-width:851px) and (min-height:650px) {
+  .desktop[data-os="linux"]:not(.handheld) .shortcuts { grid-template-columns:1fr; grid-template-rows:repeat(13,1fr); width:4.5rem; gap:.12rem; max-height:98%; }
+  .desktop[data-os="linux"]:not(.handheld) .shortcuts a { font-size:0; padding:0; gap:0; min-height:0; }
+  .desktop[data-os="linux"] .shortcuts .pixel { width:clamp(1.76rem,4.5vh,2.84rem); }
+}
+@media(min-width:1120px) and (min-height:621px) {
+  .desktop[data-os="windows"]:not(.handheld) .shortcuts { width:min(50vw,48rem); }
+  .desktop[data-os="windows"]:not(.handheld) .shortcuts a { font-size:0; padding:.18rem; gap:0; }
+}
+@media(max-width:850px) {
+  .desktop:not(.handheld)[data-os] .shortcuts { grid-template-columns:repeat(7,minmax(0,1fr)); }
+  .desktop:not(.handheld) .shortcuts a { font-size:0; gap:0; padding:.23rem 0; }
+  .desktop:not(.handheld) .shortcuts a .pixel { display:block; width:clamp(1.55rem,4svh,2rem); }
+}
+.desktop.compact-dock:not(.handheld)[data-os] .shortcuts a { font-size:0; gap:0; }
+.desktop:not(.handheld) .shortcuts a:is(:hover,:focus-visible)::before {
+  content:attr(data-caption); position:absolute; bottom:calc(100% + .62rem); left:50%; transform:translateX(-50%);
+  background:var(--paper); color:var(--ink); box-shadow:0 4px 18px #10133036; border:1px solid var(--line);
+  font-size:.78rem; padding:.3rem .58rem; border-radius:.52rem; white-space:nowrap; z-index:9; pointer-events:none;
+}
+@media(min-width:851px) and (min-height:650px) {
+  .desktop[data-os="linux"] .shortcuts a:is(:hover,:focus-visible)::before { left:calc(100% + .6rem); bottom:50%; transform:translateY(50%); }
+}

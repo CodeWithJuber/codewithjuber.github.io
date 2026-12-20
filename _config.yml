@@ -1,0 +1,12 @@
+exclude:
+  - node_modules
+  - package.json
+  - package-lock.json
+  - README.md
+  - _tests
+
+# Build all public window permalinks from the same standalone HTML shell.
+includes_dir: .
+collections:
+  views:
+    output: true

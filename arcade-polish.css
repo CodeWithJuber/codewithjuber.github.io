@@ -1,0 +1,14 @@
+.game-skill { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .8rem; margin:.9rem 0 0; padding:.75rem .9rem; border:1px solid var(--line); border-radius:var(--tool-radius,.8rem); background:var(--tint); font-size:.84rem; line-height:1.4; }
+.game-skill strong { color:var(--accent); }
+.game-skill span { flex:1 1 12rem; }
+.game-skill a { color:var(--accent); font-weight:650; text-decoration:underline; text-underline-offset:.18em; }
+@media (max-width:560px) { .desktop .game-stage .game-canvas { width:100%; max-width:100%; height:auto; } }
+/* Size the canvas itself to its current logical playfield. The surrounding
+   stage no longer paints unused black columns on a short desktop display. */
+.desktop:not(.handheld,.full-page) .game-stage .game-canvas {
+  width:100%; height:auto; max-height:none; margin-inline:auto;
+}
+.desktop .game-stage .game-canvas { background:transparent; }
+@media(max-height:520px) and (orientation:landscape) {
+  .desktop .game-stage .game-canvas { object-fit:contain; }
+}

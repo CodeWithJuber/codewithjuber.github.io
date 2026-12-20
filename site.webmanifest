@@ -1,16 +1,19 @@
 {
-  "name": "Juber Shaikh",
-  "short_name": "Juber Shaikh",
-  "description": "Senior Full Stack and AI Application Engineer in Dubai.",
+  "name": "JuberOS · Juber Shaikh",
+  "short_name": "JuberOS",
+  "description": "Juber Shaikh’s developer desktop, Math Lab and nine arcade games.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7faff",
-  "theme_color": "#f7faff",
+  "background_color": "#fffaf6",
+  "theme_color": "#fffaf6",
   "icons": [
-    {
-      "src": "/assets/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
-    }
+    { "src": "/assets/images/juberos-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/images/juberos-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/images/juberos-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Play arcade", "url": "/arcade/" },
+    { "name": "Math Lab", "url": "/lab/" },
+    { "name": "Projects", "url": "/work/" }
   ]
 }
